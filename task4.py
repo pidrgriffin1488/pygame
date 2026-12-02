@@ -30,12 +30,12 @@ while flag_play:
             break
         elif event.type == pg.MOUSEBUTTONDOWN and event.button in (4, 5):
             dist = math.sqrt((x - event.pos[0]) ** 2 + (y - event.pos[1]) ** 2)
-            if event.button == 4:
+            if event.button == 4 and dist<=r:
                 r += 1
                 if r >= R_MAX:
                     r = R_MAX
 
-            if event.button == 5:
+            if event.button == 5 and dist<=r:
                 r -= 1
                 if r <= R_MIN:
                     r = R_MIN
