@@ -36,6 +36,7 @@ pg.init()
 screen = pg.display.set_mode((WIN_WIDTH, WIN_HEIGHT))  # экран
 pg.display.set_caption("Игра")
 clock = pg.time.Clock()
+cnt = 0
 
 background = pg.Surface((WIN_WIDTH, WIN_HEIGHT))
 background.fill(BROWN)
@@ -54,6 +55,7 @@ pg.display.update()  # обновляем окно, чтобы отобрази�
 flag_play = True
 while flag_play:
     clock.tick(FPS)
+    cnt += 1
 
     for event in pg.event.get():
         if event.type == pg.QUIT:
@@ -64,8 +66,9 @@ while flag_play:
         break
 
     pressed = pg.mouse.get_pressed()
-    if pressed[0]:
+    if pressed[0] and cnt >= 15:
         sharik.append(Sharik())
+        cnt = 0
     screen.blit(background, (0, 0))
     for elem in sharik:
         elem.move()
